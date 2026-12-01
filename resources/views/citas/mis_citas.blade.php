@@ -926,7 +926,9 @@ Mi Veris - Citas - Mis citas
             args["endpoint"] = api_url + `/${api_war}/v1/hc/archivos/generarDocumento?secuenciaAtencion=${secuenciaAtencion}&tipoServicio=${tipoServicio}&numeroOrden=&secuenciaReceta=${datos.datosDocumento.secuenciaReceta}${numeroTransaccion}`;
         }
         else {
-            args["endpoint"] = api_url + `/${api_war}/v1/hc/archivos/generarDocumento?secuenciaAtencion=${secuenciaAtencion}&tipoServicio=${tipoServicio}&numeroOrden=${numeroOrden}${numeroTransaccion}`;
+            let queryAdditional = (datos.datosCita.modalidad !== null) ? `&modalidad=${datos.datosCita.modalidad}&tipoCertificado=${datos.datosDocumento.tipoCertificado}` : ``;
+            {{-- (datos.datosDocumento.tipoCertificado !== null) ? `${queryAdditional}&tipoCertificado=${datos.datosDocumento.tipoCertificado}` : ``; --}}
+            args["endpoint"] = api_url + `/${api_war}/v1/hc/archivos/generarDocumento?secuenciaAtencion=${secuenciaAtencion}&tipoServicio=${tipoServicio}&numeroOrden=${numeroOrden}${numeroTransaccion}${queryAdditional}`;
         }
         
         args["method"] = "GET";
