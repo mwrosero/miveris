@@ -182,12 +182,15 @@
 
         async function mostrarPdfSoporteOnline(detalle) {
             let args = [];
-            args["endpoint"] = api_url + `/${api_war_facturacion}/v1/soportes_ordenes/${ detalle.codigoSoporteOrden }`;
+            args["endpoint"] = api_url + `/${api_war_facturacion}/v1/soportes_ordenes/${ detalle.codigoSoporteOrden }?formato=pdf`;
             args["method"] = "GET";
             args["token"] = "{{ $accessToken }}";
             args["isPhantomX"] = true;
             args["responseType"] = "blob";
             args["showLoader"] = true;
+
+            {{-- console.log(detalle);
+            console.log(args); --}}
 
             const data = await call(args);
 
@@ -224,7 +227,7 @@
 
         async function mostrarPdfSoporteOnlineIos(detalle) {
             let args = [];
-            args["endpoint"] = api_url + `/${api_war_facturacion}/v1/soportes_ordenes/${ detalle.codigoSoporteOrden }`;
+            args["endpoint"] = api_url + `/${api_war_facturacion}/v1/soportes_ordenes/${ detalle.codigoSoporteOrden }?formato=pdf`;
             args["method"] = "GET";
             args["token"] = "{{ $accessToken }}";
             args["isPhantomX"] = true;
@@ -258,7 +261,7 @@
                 console.error('Error al obtener o renderizar el PDF:', error);
 
                 try {
-                    const response = await fetch(api_url + `/${api_war_facturacion}/v1/soportes_ordenes/${ detalle.codigoSoporteOrden }`, {
+                    const response = await fetch(api_url + `/${api_war_facturacion}/v1/soportes_ordenes/${ detalle.codigoSoporteOrden }?formato=pdf`, {
                         method: "GET",
                         headers: {
                             Authorization: "Bearer {{ $accessToken }}",
