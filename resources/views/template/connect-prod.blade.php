@@ -23,8 +23,8 @@
 
   /* 3. BORDES REDONDEADOS PARA LOS BOTONES DEL FOOTER */
   /* Forzamos el border-radius en los botones dentro del iframe/widget de Amazon Connect */
-  [class*="Footer"] button,
-  [class*="footer"] button,
+  {{-- [class*="Footer"] button,
+  [class*="footer"] button, --}}
   #amazon-connect-chat-iframe-container button {
     border-radius: 20px !important; /* Bordes redondeados/cápsula */
     padding: 8px 16px !important;
