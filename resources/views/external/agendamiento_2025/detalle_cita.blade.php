@@ -220,8 +220,8 @@ Veris - Detalle de Citas
 
     if(permitePago == "S"){
         let labelBtn = `Pagar`;
-        if(window.config.canalOrigen == 'VER_PMF'){
-            {{-- labelBtn = `Confirmar Cita`; --}}
+        if(window.config.canalOrigen == 'VER_PMF' && dataCita.horario.porcentajeDescuento == 0){
+            labelBtn = `Confirmar Cita`;
         }
         $('#btn-pagar').html(labelBtn);
     }
@@ -1048,14 +1048,14 @@ Veris - Detalle de Citas
                 https://api-phantomx.veris.com.ec/${api_war}/v1/agenda/validarPermitePago?canalOrigen=MVE_CMV&codigoUsuario=0926178534&tipoItem=C&codigoReserva=4222668939
                 */
                 // await crearPreTransaccion()
-                location.href = `/external/payment/{{ $params }}?canalOrigenNuvei=${window.config.canalOrigen}`;
-                {{-- if(window.config.canalOrigen == 'VER_PMF' && dataCita.online == "N"){
+                {{-- location.href = `/external/payment/{{ $params }}?canalOrigenNuvei=${window.config.canalOrigen}`; --}}
+                if(window.config.canalOrigen == 'VER_PMF' && dataCita.online == "N" && dataCita.horario.porcentajeDescuento == 0){
                     let url_payment = `/external/payment/{{ $params }}?canalOrigenNuvei=${window.config.canalOrigen}`;
                     $('#paymentOnline').attr('href', url_payment);
                     $('#modalTipoPago').modal('show')
                 }else{
                     location.href = `/external/payment/{{ $params }}?canalOrigenNuvei=${window.config.canalOrigen}`;
-                } --}}
+                }
             }else{
                 location.href = '/external/agendamiento/cita-agendada/{{ $params }}';
             }
