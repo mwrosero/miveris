@@ -801,7 +801,12 @@ Mi Veris - Citas - Mis citas
                         permiteCambiar
                         mensajeInformacion
                         */
-
+                        let noPermiteCambio = ``;
+                        if (citas.permiteCambiar == "N") {
+                            noPermiteCambio += `<div data-bs-toggle="modal" data-mensajeInformacion="${citas.mensajeInformacion}" data-bs-target="#modalPermiteCambiar" class="btn btn-sm btn-outline-veris-ai fs--1 fw-normal btn-cita-informacion line-height-16 shadow-none border-0 pe-0 me-0">
+                                    <i class="fa-solid fa-circle-info text-warning line-height-20" style="font-size:22px"></i>
+                                </div>`;
+                        }
                         elemento += `
                             <div class="col-12 col-md-6">
                                 <div class="card">
@@ -823,7 +828,7 @@ Mi Veris - Citas - Mis citas
                                             <button type="button" codigoReserva-rel="${citas.idCita}" class="btn btn-eliminar-cita btn-sm text-danger-veris shadow-none p-1"><img src="{{asset('assets/img/svg/trash.svg')}}" alt=""></button>
                                         ` : ''}
                                         <div class="mt-auto">
-                                            ${(citas.permiteCambiar == "S" && citas.esSesionOdonto != "S") ? `<!--div url-rel="${ruta}" class="btn btn-sm btn-outline-primary-veris fs--1 fw-normal line-height-16 shadow-none btn-CambiarFechaCita" convenio-rel='${JSON.stringify(convenio)}' data-rel='${JSON.stringify(citas)}'>${citas.nombreBotonCambiar}</div-->
+                                            ${(/*citas.permiteCambiar == "S" &&*/ citas.esSesionOdonto != "S") ? `<!--div url-rel="${ruta}" class="btn btn-sm btn-outline-primary-veris fs--1 fw-normal line-height-16 shadow-none btn-CambiarFechaCita" convenio-rel='${JSON.stringify(convenio)}' data-rel='${JSON.stringify(citas)}'>${citas.nombreBotonCambiar}</div-->
                                              <div url-rel="${ruta}" data-bs-toggle="modal" data-bs-target="#masOpcionesModalCitas" class="${(citas.estaPagada === "S" && citas.esVirtual === "N" && citas.idTeleconsulta === null) ? `btn btn-sm btn-primary-veris fs--1 fw-medium ms-2 m-0 line-height-16`: `btn btn-sm btn-outline-primary-veris fs--1 fw-normal line-height-16 shadow-none`} btn-opciones-cita" data-rel='${JSON.stringify(citas)}' convenio-rel='${JSON.stringify(convenio)}'>Más opciones</div>
                                             ` : (citas.esSesionOdonto != "S") ? `<div data-bs-toggle="modal" data-mensajeInformacion="${citas.mensajeInformacion}" data-bs-target="#modalPermiteCambiar" class="btn btn-sm btn-outline-primary-veris fs--1 fw-normal btn-cita-informacion line-height-16 shadow-none border-0 pe-0 me-0">
                                                     <i class="fa-solid fa-circle-info text-warning line-height-20" style="font-size:22px"></i>
@@ -838,6 +843,7 @@ Mi Veris - Citas - Mis citas
                                         ${citas.estaPagada === "S" && (esConsultaOnline || citas.idTeleconsulta !== null) ? `
                                             <a href="${citas.idTeleconsulta}" class="btn btn-sm btn-primary-veris fs--1 ms-2 m-0 line-height-16">Conectarme</a>
                                         ` : ''}
+                                        ${noPermiteCambio}
                                     </div>
                                 </div>
                             </div>`;
@@ -926,7 +932,9 @@ Mi Veris - Citas - Mis citas
             args["endpoint"] = api_url + `/${api_war}/v1/hc/archivos/generarDocumento?secuenciaAtencion=${secuenciaAtencion}&tipoServicio=${tipoServicio}&numeroOrden=&secuenciaReceta=${datos.datosDocumento.secuenciaReceta}${numeroTransaccion}`;
         }
         else {
-            args["endpoint"] = api_url + `/${api_war}/v1/hc/archivos/generarDocumento?secuenciaAtencion=${secuenciaAtencion}&tipoServicio=${tipoServicio}&numeroOrden=${numeroOrden}${numeroTransaccion}`;
+            let queryAdditional = (datos.datosCita.modalidad !== null) ? `&modalidad=${datos.datosCita.modalidad}&tipoCertificado=${datos.datosDocumento.tipoCertificado}` : ``;
+            {{-- (datos.datosDocumento.tipoCertificado !== null) ? `${queryAdditional}&tipoCertificado=${datos.datosDocumento.tipoCertificado}` : ``; --}}
+            args["endpoint"] = api_url + `/${api_war}/v1/hc/archivos/generarDocumento?secuenciaAtencion=${secuenciaAtencion}&tipoServicio=${tipoServicio}&numeroOrden=${numeroOrden}${numeroTransaccion}${queryAdditional}`;
         }
         
         args["method"] = "GET";
